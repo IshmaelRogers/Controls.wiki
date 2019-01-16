@@ -8,5 +8,74 @@ In robotics, there are movement command such as: yaw, pitch, roll, and speed con
 
 Open loop control systems do not have sensors that measure the output of the system. They also lack the capability to correct errors in the system. The performance of a household toaster does not directly measure the "how well" the toast is cooked. The hungry operator of the toaster simply inputs desired heat and time settings and the toaster carries out those commands regardless of the state of the toast inside. In a simple system this behavior is tolerable but, for a more complex system with mission critical tasks, we must develop a way for the system to monitor its own performance and correct errors due to disturbances.
 
-Please see the Open Control folder in this repo for code that can be used to get an idea of the performance of an open loop controller designed for a drone.
+~~~ python
+#The following code creates an open loop controller
 
+class Open_Controller:
+    # the class initalization
+    def __init__(self, start_time = 0):
+        
+        # Class variable to store the start time
+        self.start_time_ = start_time
+        
+        # Class variable to store the control effort
+        self.u = 0
+        
+        # Class variable to store the last timestamp
+        self.last_timestamp_ = 0
+        
+        # Class variable to store our set point
+        self.set_point_ = 0
+        
+        # Class variable to all applied control efforts!
+        self.effort_applied = []
+
+    # Set the controlled variables set point
+    def setTarget(self, target):
+        self.set_point_ = float(target)
+     
+    # Set the desired control effort   
+    def setControlEffort(self, control_effort):
+        self.u = float(control_effort)
+
+    # Retrive the current control effort
+    def getControlEffort(self,time):
+        # Store the last time stamp!
+        self.last_timestamp_ = time
+        
+        # Store control effort applied!
+        self.effort_applied.append(self.u)
+        
+        return self.u
+~~~
+
+## **Closed-loop Controls**
+
+![](https://github.com/IshmaelRogers/Controls/raw/master/images/blockdiagram.jpg)
+
+Closed-loop control features a sensor that constantly monitors the output of the system. We relate the sensor readings to the input with the use of a summing node. Closed-loop controls can function in a wide range of operating conditions. A well-designed and finely tuned feedback controller is essential in applications where predictability is limited.
+
+* ![](https://camo.githubusercontent.com/fa138e9903b296b7619cb612dad4dbab856e5317/68747470733a2f2f6c617465782e636f6465636f67732e636f6d2f6769662e6c617465783f72287429) - Is the input signal or desired set point
+
+* ![](https://camo.githubusercontent.com/7e0ff093b2fa2acd7e99e61499c79bfd1fa58b3f/68747470733a2f2f6c617465782e636f6465636f67732e636f6d2f6769662e6c617465783f79287429) - Is the output of the system
+
+* ![](https://camo.githubusercontent.com/2f37747e601d56d772a0e40a940888a3dc458faf/68747470733a2f2f6c617465782e636f6465636f67732e636f6d2f6769662e6c617465783f5c73756d)- Is the summing node that calculates the difference between the disred set point and the output measured by the sensor.
+
+* ![](https://camo.githubusercontent.com/65128421df6b56e8eb8e03e4a040271ff3929a6c/68747470733a2f2f6c617465782e636f6465636f67732e636f6d2f6769662e6c617465783f652874292673706163653b3d2673706163653b722874292673706163653b2d79287429) -The error signal is feed into the systems controller. NOTE: The controller takes this error signal and adjusts the system's parameters that will drive the error to zero.
+
+* ![](https://camo.githubusercontent.com/f131a42312b0e269d40fa04cc3ce269a9529cb52/68747470733a2f2f6c617465782e636f6465636f67732e636f6d2f6769662e6c617465783f75287429) - The control signal represents the output of the controller and the input to the plant
+
+## **Below is the block diagram of a simple cruise control system**
+![](https://github.com/IshmaelRogers/Controls/raw/master/images/closed_loop.PNG)
+
+## **PID**
+
+The PID controller is known for being the most reliable scheme in the industry. It is relatively inexpensive and easy to use. In some applications they are ideal because they do not require a mathematical model for the plant.
+
+** NOTE: The hardware used for PID control is also known as an operational amplifier**
+
+The primary purpose of the PID is to keep track of its input's (![](https://camo.githubusercontent.com/65128421df6b56e8eb8e03e4a040271ff3929a6c/68747470733a2f2f6c617465782e636f6465636f67732e636f6d2f6769662e6c617465783f652874292673706163653b3d2673706163653b722874292673706163653b2d79287429) ) past and present values. Equipped with this knowledge, it is able to predict future values.
+
+If we isolate the controller portion of the block diagram and "look inside" we can understand how the control signal,  ![](https://camo.githubusercontent.com/f131a42312b0e269d40fa04cc3ce269a9529cb52/68747470733a2f2f6c617465782e636f6465636f67732e636f6d2f6769662e6c617465783f75287429) is produced.
+
+## **Three components**
