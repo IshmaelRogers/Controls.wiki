@@ -1,1 +1,1 @@
-Welcome to the Controls wiki!
+**Welcome to the Controls wiki!**
