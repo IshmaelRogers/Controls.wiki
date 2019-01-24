@@ -79,3 +79,15 @@ The primary purpose of the PID is to keep track of its input's (![](https://camo
 If we isolate the controller portion of the block diagram and "look inside" we can understand how the control signal,  ![](https://camo.githubusercontent.com/f131a42312b0e269d40fa04cc3ce269a9529cb52/68747470733a2f2f6c617465782e636f6465636f67732e636f6d2f6769662e6c617465783f75287429) is produced.
 
 ## **Three components**
+
+Proportional, integral, derivative components take the error, e(t) = r(t) -y(t) manipluates it.
+
+NOTE: The algrebraic sum of these components represent the control signal.
+
+There are three parameters associated with each component that needs to be tuned by the designer in order to acheieve optimal performance and stability.
+
+![](https://github.com/IshmaelRogers/Controls/blob/master/images/idealcontroller.PNG)
+## Controller Gains
+These are simply constants that scale to each component:
+![](https://camo.githubusercontent.com/b693032812284445a3b15cbba6e5dbbe22c88699/68747470733a2f2f6c617465782e636f6465636f67732e636f6d2f6769662e6c617465783f6b5f7b707d)
+![](
