@@ -88,6 +88,17 @@ There are three parameters associated with each component that needs to be tuned
 
 ![](https://github.com/IshmaelRogers/Controls/blob/master/images/idealcontroller.PNG)
 ## Controller Gains
-These are simply constants that scale to each component:
-![](https://camo.githubusercontent.com/b693032812284445a3b15cbba6e5dbbe22c88699/68747470733a2f2f6c617465782e636f6465636f67732e636f6d2f6769662e6c617465783f6b5f7b707d)
-![](
+Constants that scale to each component
+
+![](https://camo.githubusercontent.com/b693032812284445a3b15cbba6e5dbbe22c88699/68747470733a2f2f6c617465782e636f6465636f67732e636f6d2f6769662e6c617465783f6b5f7b707d) , 
+![](https://camo.githubusercontent.com/805a413b2ece48631355a11468ab707f6c1baf11/68747470733a2f2f6c617465782e636f6465636f67732e636f6d2f6769662e6c617465783f6b5f7b697d) , 
+![](https://camo.githubusercontent.com/bebcb0d355e0218f9fa92cba60db7406fbbd7228/68747470733a2f2f6c617465782e636f6465636f67732e636f6d2f6769662e6c617465783f6b5f7b647d)
+
+Setting individual gains to zero allow for the possibilitly to create combinations of controllers that can meet specific needs for a system. For completeness, I present the explicit equation for the control signal:
+
+![](https://camo.githubusercontent.com/c3b176289472559e991a1bdb2b04a14b8a8f3230/68747470733a2f2f6c617465782e636f6465636f67732e636f6d2f6769662e6c617465783f752874293d2673706163653b6b5f7b707d652874292b6b5f7b697d5c696e745f7b307d5e7b547d65285c74617529645c7461752673706163653b2b6b5f7b647d5c667261637b5c6d617468726d7b647d2673706163653b652874297d7b5c6d617468726d7b647d2673706163653b787d)
+
+To gain a better understanding of the types of controller combinations available, we will discuss some common combinations below as they might be applied to a quadcopter.
+
+![](https://github.com/IshmaelRogers/Controls/raw/master/images/quad.jpg)
+
