@@ -68,7 +68,7 @@ Closed-loop control features a sensor that constantly monitors the output of the
 ## **Below is the block diagram of a simple cruise control system**
 ![](https://github.com/IshmaelRogers/Controls/raw/master/images/closed_loop.PNG)
 
-## **PID**
+# **PID**
 
 The PID controller is known for being the most reliable scheme in the industry. It is relatively inexpensive and easy to use. In some applications they are ideal because they do not require a mathematical model for the plant.
 
@@ -87,7 +87,7 @@ NOTE: The algrebraic sum of these components represent the control signal.
 There are three parameters associated with each component that needs to be tuned by the designer in order to acheieve optimal performance and stability.
 
 ![](https://github.com/IshmaelRogers/Controls/blob/master/images/idealcontroller.PNG)
-## Controller Gains
+## **Controller Gains**
 Constants that scale to each component
 
 ![](https://camo.githubusercontent.com/b693032812284445a3b15cbba6e5dbbe22c88699/68747470733a2f2f6c617465782e636f6465636f67732e636f6d2f6769662e6c617465783f6b5f7b707d) , 
@@ -102,7 +102,7 @@ To gain a better understanding of the types of controller combinations available
 
 ![](https://github.com/IshmaelRogers/Controls/raw/master/images/quad.jpg)
 
-## P-Control
+# P-Control
 
 Consider a fictional quadrotor that has one of the following sensors for measuring it's altitude:
 * Barometer
