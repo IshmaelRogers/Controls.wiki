@@ -102,3 +102,14 @@ To gain a better understanding of the types of controller combinations available
 
 ![](https://github.com/IshmaelRogers/Controls/raw/master/images/quad.jpg)
 
+## P-Control
+
+Consider a fictional quadrotor that has one of the following sensors for measuring it's altitude:
+* Barometer
+* GPS
+* Ultrasonic transducer
+
+When the drone is powered on, the pre-programmed flight path commands the motors to ascend to 10 meters, hover for 8 seconds and move north east maintaining the same altitude.
+
+At the very beginning of it's flight plan, the error in altitude is 
+![](https://camo.githubusercontent.com/e0139d61b517b11db5c1e6c2a460c6a082eb0189/68747470733a2f2f6c617465782e636f6465636f67732e636f6d2f6769662e6c617465783f652874292673706163653b3d2673706163653b722673706163653b2d2673706163653b792874292673706163653b5c5c)  ![](https://camo.githubusercontent.com/4efe6cd2b47f4e8206ebd30b5fc40756aa1f33d3/68747470733a2f2f6c617465782e636f6465636f67732e636f6d2f6769662e6c617465783f3d2673706163653b31302673706163653b6d2673706163653b2d2673706163653b30) ![](https://camo.githubusercontent.com/d8e5f5ce6ff0375b194975ac28b843b46208ecec/68747470733a2f2f6c617465782e636f6465636f67732e636f6d2f6769662e6c617465783f3d2673706163653b31302673706163653b6d)
