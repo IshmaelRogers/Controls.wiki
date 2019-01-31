@@ -207,7 +207,7 @@ alpha is a smoothing factor the smaller alpha is the more high frequency noise i
 
 The 1st order recursive filter adds lag i.e delays the controller input to the system.
 
-~~~
+```python
 
 import numpy as np
 import matplotlib.pyplot as plt
@@ -308,5 +308,5 @@ ax3.set_title('Filtered Signal')
 plt.tight_layout()
 plt.show()
 © 2019 GitHub, Inc.
-~~~
+```
 
