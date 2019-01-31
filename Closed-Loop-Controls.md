@@ -122,6 +122,191 @@ PV = Process Variable (measured output) SP = Set Point (reference signal)
 
 **Implementing the continuous time controller equation on a computer**
 
-The graphs below compares how a computer interperts a mobile robot's varying speed as it accelerates to its desired destination. The image at the top is an example of how humans perceive the graph (continuously). The image at the bottom is an example of how computer perceive the graphs, (discretely). NOTE: The computer only "see" the samples at periodic intervals usually defined by a sampling rate. Therefore, discrete-time approximations are needed for both integral and derivatives.
+The graphs below compares how a computer interprets a mobile robot's varying speed as it accelerates to its desired destination. The image at the top is an example of how humans perceive the graph (continuously). The image at the bottom is an example of how computer perceive the graphs, (discretely). NOTE: The computer only "see" the samples at periodic intervals usually defined by a sampling rate. Therefore, discrete-time approximations are needed for both integral and derivatives.
 
 ![](https://github.com/IshmaelRogers/Controls/raw/master/images/contvsdisc.png)
+
+**The Integral** 
+
+In calculus the integral represents the area under a curve. In discrete-time scenarios, this can be approximated as simply summing rectangles.
+
+![](https://camo.githubusercontent.com/2cc304b46f238669f16376ee5b8872c6b7dd8f20/68747470733a2f2f6c617465782e636f6465636f67732e636f6d2f6769662e6c617465783f5c696e745f7b307d5e7b747d65285c74617529645c7461752673706163653b5c617070726f782673706163653b5c73756d5f7b6b3d317d5e7b6e7d655f7b6b7d5c44656c74612673706163653b74)
+
+* ![](https://camo.githubusercontent.com/b844ee57b4508c025f706b04b3d6ef4fc42cf4e4/68747470733a2f2f6c617465782e636f6465636f67732e636f6d2f6769662e6c617465783f655f7b6b7d) - the error at each point (i.e the height of the rectangle)
+
+* ![](https://camo.githubusercontent.com/92226c4609ac0352f3113bf1cd200e5bbf46bf12/68747470733a2f2f6c617465782e636f6465636f67732e636f6d2f6769662e6c617465783f5c44656c74612673706163653b74) - the time interval (i.e the width of the rectangle)
+
+![](https://github.com/IshmaelRogers/Controls/raw/master/images/rectangles.png)
+
+**NOTE**: At each new time-step, the computer program should compute the new error and add it to the accumulated sum.
+
+![](https://camo.githubusercontent.com/90608eaaa63aa43f5a60056ba0904a8c822df9f9/68747470733a2f2f6c617465782e636f6465636f67732e636f6d2f6769662e6c617465783f455f7b6b7d3d2673706163653b455f7b6b2d317d2673706163653b2b2673706163653b655f6b)
+
+**Effects of k_i**
+
+As Ki increases:
+
+* Rise time: Decrease
+* Overshoot: Increase
+* Settling Time: Increase
+* Steady-state error: ecrease
+* Stability: Degrade
+
+Adding the integral gain allowed us to minimize the SSE but increase the settling time and percent overshoot.
+
+## PD-Control
+
+The derivative term attempts to predict what the error will be by linearly extrapolating the change in error value. When the system takes into an account the rate of change in error, it can approach the setpoint much more elegantly and rapidly.
+
+**NOTE**: All this means that it looks to future values. NOTE: The finite difference approximation of the derivative is the slope of the tangent line
+
+**Single-step backwards difference formula**
+
+The derivative of a function is the slope of the tangent line evaluated at a particular point. We can approximate the slow with the following formula:
+
+![](https://camo.githubusercontent.com/1ed01d77f57abb9eff2433cf3da92c321b580f09/68747470733a2f2f6c617465782e636f6465636f67732e636f6d2f6769662e6c617465783f7b667d2728785f7b6b7d295c617070726f782673706163653b5c667261637b6628785f7b6b7d292d6628785f7b6b2d317d297d7b5c44656c74612673706163653b747d5c52696768746172726f772673706163653b5c667261637b655f7b6b7d2d655f7b6b2d317d7d7b5c44656c74612673706163653b747d)
+
+**Effects on k_d**
+As kd increases, overshoot decreases.
+
+## PID Control
+
+There are some applications in which PID is not the best choice controller.
+
+**Limits**
+
+0. Reactive to disturbances - The controller must first detect an error before it can correct it.
+1. Dead time - The delay from when a controller output signal is issued until the system begins to respond. 
+2. Lag
+3. Higer order dynamics
+4. No mathematical model - Therefore there is no guarantee for stability
+5. Not optimal - if performance is necessary, another controller type is nec
+
+## Real life Case - Integrator Windup
+
+The ideal version of the PID is not used much in industry.
+**Time Constant Version**
+
+The integral term can help eliminate steady-state error pretty well by make the control effort proportional to the accumulated error. This approach does not work particularly well when the system's setpoint changes by a significant amount and the system dynamics are slow.
+
+**Integral Windup Examples**
+If the temperature in a room is 50 degrees Fahrenheit and the set point was moved to 75 degree the heating system could take hours to drive the temperature to the desired set point. Until he tracking error is zero, the integral term would continue to grow. Slow dynamics and coupled with the accumulated error would cause the furnace to increase the temperature even though the setpoint has already been reached, thus causing a large overshoot. The system would then spend time trying to unwind the accumulated error before it reaches the desired set point.
+
+**Actuator Saturation**
+If the setpoint were changed far enough it may not be possible to ever reach the desired goal even if the actuators were operating at 100% output (saturated). At this point the only thing the operator could do is move the setpoint to an achievable level.
+
+To correct integrator windup is to stop integrating the error id the controller output is fully saturated.
+
+## Real life Case - Noise
+
+High frequency noise - believes it sees a large change in error, response with large control effort. Low pass filter for high frequency noise degrades the performance of the PD controller because it relies on responding to the rate of change in the error.
+
+A low pass filter [insert equation] has the following equation
+
+alpha is a smoothing factor the smaller alpha is the more high frequency noise is suppressed
+
+The 1st order recursive filter adds lag i.e delays the controller input to the system.
+
+~~~
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+f1 = 5 # Hertz
+w1 = 2*np.pi*f1 # angular frequency
+f2 = 50 # Hertz
+w2 = 2*np.pi*f2 # angular frequency
+
+# Create an array of time points
+N = 500
+t = np.linspace(0,5,N)
+
+# Create signals
+pure = np.sin(w1*t) # pure sine wave
+noise = np.sin(w2*t) + np.random.normal(0, 0.2, N) # Normally distributed random noise
+ # 0   = mean of the normal distribution
+ # 0.2 = standard deviation of the normal distribution
+ # N   = number of elements in the array
+signal = pure + noise # noisy sine wave
+
+# Recursive low-pass filter
+alpha = 0.2 # alpha closer to zero means stronger smoothing effect
+filtered = np.zeros(N) # initialize array to store values
+for i in range(N):
+    if i > 1:
+        filtered[i] = filtered[i-1] + alpha*(signal[i] - filtered[i-1])
+
+
+fig = plt.figure()
+ax1 = fig.add_subplot(311)
+ax1.plot(t, pure)
+ax1.set_xlabel('Time, (sec)')
+ax1.set_ylabel('Amplitude, (m)')
+ax1.set_title('5 Hz, Pure Signal')
+
+ax2 = fig.add_subplot(312)
+ax2.plot(t, signal)
+ax2.set_xlabel('Time, (sec)')
+ax2.set_ylabel('Amplitude, (m)')
+ax2.set_title('Noisy Signal')
+
+ax3 = fig.add_subplot(313)
+ax3.plot(t, filtered)
+ax3.set_xlabel('Time, (sec)')
+ax3.set_ylabel('Amplitude, (m)')
+ax3.set_title('Filtered Signal')
+
+plt.tight_layout()
+plt.show()
+import numpy as np
+import matplotlib.pyplot as plt
+
+f1 = 5 # Hertz
+w1 = 2*np.pi*f1 # angular frequency
+f2 = 50 # Hertz
+w2 = 2*np.pi*f2 # angular frequency
+
+# Create an array of time points
+N = 500
+t = np.linspace(0,5,N)
+
+# Create signals
+pure = np.sin(w1*t) # pure sine wave
+noise = np.sin(w2*t) + np.random.normal(0, 0.2, N) # Normally distributed random noise
+ # 0   = mean of the normal distribution
+ # 0.2 = standard deviation of the normal distribution
+ # N   = number of elements in the array
+signal = pure + noise # noisy sine wave
+
+# Recursive low-pass filter
+alpha = 0.2 # alpha closer to zero means stronger smoothing effect
+filtered = np.zeros(N) # initialize array to store values
+for i in range(N):
+    if i > 1:
+        filtered[i] = filtered[i-1] + alpha*(signal[i] - filtered[i-1])
+
+
+fig = plt.figure()
+ax1 = fig.add_subplot(311)
+ax1.plot(t, pure)
+ax1.set_xlabel('Time, (sec)')
+ax1.set_ylabel('Amplitude, (m)')
+ax1.set_title('5 Hz, Pure Signal')
+
+ax2 = fig.add_subplot(312)
+ax2.plot(t, signal)
+ax2.set_xlabel('Time, (sec)')
+ax2.set_ylabel('Amplitude, (m)')
+ax2.set_title('Noisy Signal')
+
+ax3 = fig.add_subplot(313)
+ax3.plot(t, filtered)
+ax3.set_xlabel('Time, (sec)')
+ax3.set_ylabel('Amplitude, (m)')
+ax3.set_title('Filtered Signal')
+
+plt.tight_layout()
+plt.show()
+© 2019 GitHub, Inc.
+~~~
+
